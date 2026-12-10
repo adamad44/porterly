@@ -1,0 +1,186 @@
+# Plain-English overlay for the engine's chat-visible strings (registered by hermes_plugin.register).
+#
+# Keys mirror the engine's bundled locales/en.yaml; only what the user can see in Telegram is overridden.
+# Rules: use only placeholders that exist in the original string (dropping some is fine, adding is not);
+# "" only for fragments that are glued onto other text (tips, model info lines), never for a whole message.
+# Voice: a discreet, capable aide. British English, calm, brief, no engine jargon.
+
+gateway:
+  approval_expired: "That request has expired — just ask me again."
+  draining: "⏳ Finishing what I'm doing, then restarting…"
+  unknown_command: "I don't know /{command}. Send /help to see what I can do — or just ask me in plain words."
+
+  reset:
+    header_default: "Fresh start. What can I do for you?"
+    header_new: "Fresh start. What can I do for you?"
+    header_titled: "Fresh start — “{title}”. What can I do for you?"
+    tip: ""
+    paused_left: "\n\n{count} message(s) you sent just before weren't answered — send them again if you still need them."
+
+  session:
+    auto_reset_notice: "Fresh start — I cleared our earlier chat after a restart. Your reminders are all still safe."
+    auto_reset_context_exhausted: "\n\n🔄 This conversation has got very long, so I'll start afresh from your next message."
+    info_model: ""
+    info_provider: ""
+    info_context: ""
+    info_acting_model: ""
+    info_endpoint: ""
+
+  restart:
+    in_progress: "⏳ Already restarting — back in a moment."
+    restarting: "♻️ Restarting — back in a moment."
+
+  stop:
+    stopped_pending: "⏹ Stopped."
+    stopped: "⏹ Stopped."
+    no_active: "Nothing to stop — I wasn't doing anything."
+    force_stopped_pending: "⏹ Stopped."
+
+  notify:
+    media_delivery_failed: "Sorry, I couldn't send the {kind}."
+    media_delivery_failed_with_name: "Sorry, I couldn't send the {kind} ({file_name})."
+    delivery_failed_retry: "Sorry, my reply didn't come through. Please ask me again."
+    plain_fallback_prefix: "{content}"
+    turn_error: "Sorry, something went wrong. Please try again."
+    context_injection_refused: "Sorry, I can't do that."
+    no_home_channel: "Tip: send {sethome_cmd} here so I know this is the chat to use."
+
+  unauthorized:
+    action_notice: "Sorry — I'm a private assistant, so I can't help here."
+
+  pairing:
+    code_reply: "Hello! I'm a private assistant and don't recognise you yet, so I can't reply. If you know my owner, send them this code: {code} (valid for {validity})."
+
+  clarify:
+    question: "{question}"
+    hint_single: "Tap an option, or just reply in your own words."
+    hint_multi: "Pick as many as you like — reply with the numbers (e.g. “1, 3”) or in your own words."
+    answered: "✓ {response}"
+    cancelled: "No problem — I'll go with your message instead."
+    expired: "That question has expired — just ask me again."
+    native_stream_placeholder: "💬 Over to you…"
+    skip_hint: "Or reply “skip” to leave it."
+
+  voice:
+    transcript_echo_short: "🎙 “{text}”"
+
+  errors:
+    rate_limited: "⏱️ I'm being asked to slow down. Give it a moment, then try again."
+    auth_failed: "⚠️ I can't sign in to my AI service right now — the OpenRouter key may need renewing."
+    bad_request: "⚠️ That one didn't go through. Could you put it another way?"
+    connection_interrupted: "⚠️ I lost my connection partway through. Please try again."
+    unreachable: "⚠️ I can't reach my AI service right now. Please try again in a moment."
+    connection_unknown: "⚠️ I can't reach my AI service right now. Please try again in a moment."
+    context_overflow: "⚠️ This conversation has got too long for me to follow. Send /new for a fresh start."
+    usage_limit_resets: "⏱️ I've hit my usage limit; it resets in {window}. Please try again then."
+    provider_kept_failing: "⚠️ My AI service keeps failing just now. Please try again in a few minutes."
+    session_storage_unavailable_disk: "⚠️ I couldn't save our conversation, so I stopped there. The server may be short of disk space — please send that again shortly."
+    session_storage_unavailable: "⚠️ I couldn't save our conversation, so I stopped there. Please send that again in a moment."
+    generic_failed: "⚠️ Sorry, something went wrong and I couldn't finish that. Please try again."
+    interrupted_before_start: "⚠️ That got interrupted before I could start. Please send it again."
+    processing_incomplete: "I couldn't finish that one. Please try again."
+    stopped_before_finishing: "⚠️ I had to stop before finishing. Please try again — or send /new if we've been chatting for a long time."
+    no_response: "⚠️ I came up empty on that one. Please send it again."
+    previous_turn_cleanup: "⚠️ I was still wrapping up the last thing, so I missed that. Please send it again."
+    unexpected_silence: "⚠️ I didn't manage a reply to that. Please try again, or put it another way."
+    empty_response_model_label: "My AI service"
+    hint_auth: " My AI service key has stopped working — it needs renewing on OpenRouter."
+    hint_quota: " My AI credit has run out — top up OpenRouter to bring me back."
+    hint_overloaded: " My AI service is very busy right now — please try again in a moment."
+    hint_rate_limited: " I'm being asked to slow down — please wait a moment and try again."
+    hint_usage_limit_resets: " I've hit my usage limit; it resets in about {hours}h."
+    hint_usage_limit: " I've hit my usage limit for now — please try again later."
+    hint_rejected: " My AI service turned that request down — try putting it another way."
+    generic_failed_with_hint: "⚠️ Sorry, I couldn't finish that.{hint}"
+    history_unavailable: "⚠️ I can't read our conversation right now, so I didn't act on that. Please try again shortly, or send /new to start afresh."
+    no_credentials: "⚠️ I couldn't connect to my AI service, so I didn't act on that. The OpenRouter key may need checking."
+    cron_session_read_only: "⚠️ This chat is kept for a scheduled task, so I didn't act on that."
+    workspace_unavailable: "⚠️ A folder I need has gone missing, so I didn't act on that."
+    launch_credentials_unavailable: "⚠️ This conversation can't use its original AI key any more. Send /new to start afresh."
+
+  busy:
+    reject_model: "I'm in the middle of something — try again once I've replied."
+    reject_codex_runtime: "I'm in the middle of something — try again once I've replied."
+    reject_moa: "I'm in the middle of something — try again once I've replied."
+    drain_queued: "⏳ I'm {action} — I'll pick this up as soon as I'm back."
+    drain_rejected: "⏳ I'm {action} just now — please send that again in a minute."
+    drain_rejected_new_work: "⏳ I'm {action} just now — please send that again in a minute."
+    demoted_tail: " — I'll get to your message as soon as it's done."
+    ack: "{head}{tail}"
+    steered_subagents_head: "⏩ Got it"
+    steered_subagents_tail: " — I'll fold that into what I'm doing."
+    steered_head: "⏩ Got it"
+    steered_tail: " — I'll fold that into what I'm doing."
+    redirected_head: "↪ Got it"
+    redirected_tail: " — changing course."
+    subagent_working_head: "⏳ Still working on the last thing"
+    compressing_head: "⏳ Just tidying my notes"
+    queued_head: "⏳ One moment"
+    queued_tail: " — I'll answer this as soon as I've finished the last thing."
+    interrupting_head: "⚡ Stopping that"
+    interrupting_tail: " — looking at your new message now."
+    slash_rejected: "⏳ I'm busy with something — send /{command} again once I've replied."
+    reject_goal: "I'm in the middle of something — try again once I've replied."
+    reject_loop: "I'm in the middle of something — try again once I've replied."
+    draining_maintenance: "⏳ I'm doing a spot of maintenance — please send that again in a moment."
+    another_turn_running: "⏳ I was still working on your last message, so I didn't take this one. Please send it again once I've replied."
+    setup_timeout: "⏳ That got stuck before I could start. Please send it again."
+    setup_waiting: "⏳ Still getting started on this ({minutes} min) — hang on, or send /stop to cancel."
+
+  progress:
+    working_heartbeat: "Still working on it…"
+    stuck_warning: "⚠️ This is taking a while — nothing has moved for {minutes} min. I'll give up in {remaining} min if it doesn't; send /stop to cancel now."
+    timeout_header: "⏱️ Sorry — that was taking too long, so I stopped after {minutes} min. Please try again, perhaps in smaller steps."
+    timeout_stuck_tool: ""
+    timeout_last_activity: ""
+    timeout_hint: ""
+    task_card_title: "Working on it"
+
+  shutdown:
+    notice_shutdown: "⚠️ I'm going offline briefly and had to stop what I was doing. Send me a message when I'm back and I'll pick it up."
+    notice_restart: "⚠️ I'm restarting and had to stop what I was doing. Send me a message in a minute and I'll pick it up."
+
+  startup:
+    restarted: "♻️ I'm back."
+    online: "♻️ I'm back."
+
+  shared:
+    history_unreadable: "⚠️ I can't read our earlier conversation right now. Send /new to start afresh."
+
+  exec_approval:
+    header: "I'd like to run a command on the server — is that all right?"
+    timed_out_notice: "⌛ No answer in {window}, so I didn't run it. Ask me again if you still want it."
+
+platform:
+  telegram:
+    media:
+      download_failed: "Sorry, I couldn't open your {kind}{name}. Could you send it again?"
+    prompt:
+      expired_toast: "That question has expired — just ask me again."
+      expired_body: "That question has expired — just ask me again."
+      type_answer: "✏️ Just type your answer."
+  shared:
+    response_as_file: "📎 That was a long one, so it's in the attached file."
+
+explainer:
+  no_reply_prefix: "⚠️ "
+  empty_response: "Sorry, I didn't manage a reply that time. Send “continue” to try again."
+  exit:
+    all_retries_exhausted_no_response: "Sorry, my AI service didn't answer. Please try again in a moment."
+    partial_stream_recovery: "I stopped partway through. Send “continue” and I'll carry on."
+    fallback_prior_turn_content: "Sorry, I didn't come up with anything new. Send “continue” to try again."
+    redirect_restart_limit_exceeded: "I kept getting new corrections, so I stopped there. Your latest message is next in line."
+    rebuilt_restart_limit_exceeded: "My AI service kept failing, so I stopped there. Send “continue” to try again."
+    budget_exhausted: "That took more steps than I'm allowed in one go. Send “continue” and I'll keep going."
+    pending_tool_result: "I stopped before wrapping up. Send “continue” for a summary."
+    interrupted_during_api_call: "I was interrupted before I could reply. Send “continue” to try again."
+    max_iterations_reached: "That took more steps than I'm allowed in one go. Send “continue” and I'll keep going."
+    error_near_max_iterations: "I ran into a problem near the end. Send “continue” to try again."
+    repeated_outer_errors: "I kept hitting errors, so I stopped there. Send “continue” to try again."
+  persistence:
+    compression: "I was busy tidying our conversation, so I stopped there. Please send that again in a moment."
+    compression_closed: "I lost track of our conversation for a moment. Please send that again."
+    turn_lease: "Something else took over our conversation, so I didn't save that. Please send it again in a moment."
+    locked: "I couldn't save our conversation just then. Please send that again in a moment."
+    disk: "I couldn't save our conversation, so I stopped rather than lose anything. The server may be out of disk space — please send that again once it's sorted."
+    default: "I couldn't save our conversation, so I stopped rather than lose anything. Please send that again in a moment."

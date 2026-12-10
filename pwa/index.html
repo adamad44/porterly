@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Assistant</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Assistant">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-startup-image" href="icons/splash-390x844-light.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="icons/splash-390x844-dark.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="icons/splash-393x852-light.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="icons/splash-393x852-dark.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="icons/splash-402x874-light.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="icons/splash-402x874-dark.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="icons/splash-430x932-light.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="icons/splash-430x932-dark.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="icons/splash-440x956-light.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="icons/splash-440x956-dark.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="tabs.css">
+<script src="app.js" defer></script>
+<script src="voice.js" defer></script>
+<script src="vendor/leaflet/leaflet.js" defer></script>
+<script src="tabs.js" defer></script>
+</head>
+<body>
+<div id="app" class="booting">
+  <div id="splash" aria-hidden="true"><img src="icons/icon.svg" alt="" width="72" height="72"><span>Assistant</span></div>
+  <div id="offline-banner" role="status" hidden>You're offline. Reconnect to make changes.</div>
+
+  <!-- Sign in -->
+  <section id="login" class="screen login" hidden>
+    <div class="login-inner">
+      <img class="login-icon" src="icons/icon.svg" alt="" width="84" height="84">
+      <h1>Assistant</h1>
+      <p class="sub">Sign in to continue.</p>
+      <button id="passkey-login" class="btn-primary" type="button" hidden>Sign in with a passkey</button>
+      <details id="enrol-passkey" class="login-option" hidden>
+        <summary>Set up or recover access</summary>
+        <form id="enrol-form" autocomplete="off">
+          <input id="enrol-code" type="password" placeholder="Setup or recovery code" aria-label="Setup or recovery code" autocapitalize="off" spellcheck="false" required>
+          <button type="submit" class="btn-primary">Create passkey</button>
+        </form>
+      </details>
+      <form id="login-form" class="login-option" autocomplete="off" hidden>
+        <input id="login-code" type="password" inputmode="text" placeholder="Dev access code" aria-label="Dev access code" autocapitalize="off" spellcheck="false">
+        <button type="submit" class="btn-primary">Continue</button>
+      </form>
+      <p id="login-error" class="login-error" role="alert"></p>
+      <div id="recovery-result" hidden>
+        <p>Save your new recovery code in your password manager.</p>
+        <input id="recovery-code" type="text" aria-label="New recovery code" autocomplete="off" readonly>
+        <button id="recovery-done" type="button" class="btn-primary">Continue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chat -->
+  <section id="chat" class="screen chat" hidden>
+    <header class="topbar">
+      <button id="btn-threads" class="icon-btn" aria-label="Chats">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h10"/></svg>
+      </button>
+      <div class="topbar-title"><span id="title">Assistant</span></div>
+      <button id="btn-new" class="icon-btn" aria-label="New chat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 4.5H7a2.5 2.5 0 0 0-2.5 2.5v10A2.5 2.5 0 0 0 7 19.5h10a2.5 2.5 0 0 0 2.5-2.5v-5.5"/><path d="M17.8 3.7a1.6 1.6 0 0 1 2.3 2.3L12.6 13.5l-3.1.8.8-3.1z"/></svg>
+      </button>
+    </header>
+
+    <main id="scroller" class="scroller">
+      <div id="empty" class="empty" hidden>
+        <img class="empty-icon" src="icons/icon.svg" alt="" width="56" height="56">
+        <h2 id="greeting">Good evening.</h2>
+        <p>What can I do for you?</p>
+      </div>
+      <div id="thread" class="thread" aria-live="polite"></div>
+    </main>
+
+    <button id="btn-down" class="jump" aria-label="Scroll to latest" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+    </button>
+
+    <footer class="dock">
+      <div id="chips" class="chips">
+        <button class="chip" data-fill="Remind me to ">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg>Remind me…</button>
+        <button class="chip" data-send="What's on today?">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>Today</button>
+        <button class="chip" data-send="Anything important in my inbox?">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/></svg>Inbox</button>
+      </div>
+      <div id="voice-status" class="voice-status" role="status" hidden>
+        <span id="voice-message"></span><button id="voice-cancel" type="button">Cancel</button>
+      </div>
+      <form id="composer" class="composer">
+        <textarea id="input" rows="1" placeholder="Message" aria-label="Message" enterkeyhint="send"></textarea>
+        <button id="btn-mic" type="button" class="mic" aria-label="Microphone" aria-describedby="mic-help" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
+        </button>
+        <span id="mic-help" class="sr-only">Tap to dictate. Hold for a voice note and slide left to cancel. With a keyboard, use Shift and Enter to start or send a voice note.</span>
+        <button id="btn-send" type="submit" class="send" aria-label="Send" disabled>
+          <svg class="i-send" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+          <svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+        </button>
+      </form>
+    </footer>
+  </section>
+
+  <!-- Chats sheet -->
+  <div id="sheet-threads" class="sheet-wrap" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-threads-title">
+      <div class="grabber"></div>
+      <div class="sheet-head">
+        <h2 id="sheet-threads-title">Chats</h2>
+        <button class="text-btn" data-close>Done</button>
+      </div>
+      <button id="sheet-new" class="sheet-new">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New chat</button>
+      <button id="open-devices" class="text-btn" type="button">Devices</button>
+      <ul id="thread-list" class="thread-list"></ul>
+    </div>
+  </div>
+
+  <div id="sheet-devices" class="sheet-wrap" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="devices-title">
+      <div class="grabber"></div>
+      <div class="sheet-head">
+        <h2 id="devices-title">Devices</h2>
+        <button class="text-btn" data-close>Done</button>
+      </div>
+      <ul id="device-list" class="thread-list"></ul>
+      <p id="device-error" class="login-error" role="alert"></p>
+      <p id="push-status" role="status" hidden></p>
+      <button id="enable-push" class="text-btn" type="button" hidden>Enable notifications</button>
+      <button id="test-push" class="text-btn" type="button" hidden>Send test notification</button>
+      <button id="add-passkey" class="text-btn" type="button" hidden>Add a passkey</button>
+      <label id="reply-audio-setting" class="reply-setting" hidden>
+        <span>Show read-aloud buttons</span><input id="reply-audio" type="checkbox" role="switch">
+      </label>
+      <button id="sign-out" class="text-btn" type="button">Sign out</button>
+    </div>
+  </div>
+
+  <!-- Tab bar + tab views (driven by tabs.js) -->
+  <main id="tabview" class="tv" hidden></main>
+  <nav id="tabbar" aria-label="Sections" hidden>
+    <button data-tab="chat" class="on"><svg viewBox="0 0 28 26" aria-hidden="true"><path class="f" d="M14 3.8c5.6 0 10 3.5 10 8s-4.4 8-10 8c-1.3 0-2.5-.2-3.6-.5L5.6 22l.9-4.3C4.4 16.2 4 14 4 11.8c0-4.5 4.4-8 10-8z"/></svg>Chat</button>
+    <button data-tab="today"><svg viewBox="0 0 28 26" aria-hidden="true"><circle class="f" cx="14" cy="13" r="4.6"/><path d="M14 2.6v2.6M14 20.8v2.6M3.6 13h2.6M21.8 13h2.6M6.6 5.6l1.8 1.8M19.6 18.6l1.8 1.8M6.6 20.4l1.8-1.8M19.6 7.4l1.8-1.8"/></svg>Today</button>
+    <button data-tab="reminders"><svg viewBox="0 0 28 26" aria-hidden="true"><path d="M4.5 6.8l1.9 1.9 3.4-3.7M4.5 13.6l1.9 1.9 3.4-3.7"/><circle class="f" cx="7" cy="20.2" r="2"/><path d="M13.5 7h10M13.5 13.8h10M13.5 20.2h10"/></svg>Reminders</button>
+    <button data-tab="mail"><svg viewBox="0 0 28 26" aria-hidden="true"><rect class="f" x="3.6" y="5.6" width="20.8" height="15.4" rx="3"/><path class="h" d="M4.6 7.4l9.4 7.2 9.4-7.2"/></svg>Mail</button>
+    <button data-tab="places"><svg viewBox="0 0 28 26" aria-hidden="true"><path class="f" d="M14 24s-7.4-6.6-7.4-12.6a7.4 7.4 0 0 1 14.8 0C21.4 17.4 14 24 14 24z"/><circle class="hf" cx="14" cy="11.3" r="2.6"/></svg>Places</button>
+  </nav>
+  <div id="tvlayer" class="tv">
+    <button id="fakeBack" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+    <button id="fakeMain" class="btn"></button>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <!-- Action sheet: confirms and edit forms for cards (filled by actionSheet() in app.js) -->
+  <div id="sheet-act" class="sheet-wrap" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet act-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-act-title">
+      <div class="grabber"></div>
+      <div class="sheet-head"><h2 id="sheet-act-title"></h2></div>
+      <div id="sheet-act-body" class="act-body"></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

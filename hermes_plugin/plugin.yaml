@@ -1,0 +1,6 @@
+name: companion
+version: 0.1.0
+description: A personal-assistant layer — reminders (time, home and place), live location, email drafts, /today /reminders /inbox /help cards and buttons, plus plain-English wording for the assistant's own chat messages. Routine work runs in code, with no model tokens.
+author: personal-assistant
+provides_tools:
+  - companion
